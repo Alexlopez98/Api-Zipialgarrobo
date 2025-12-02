@@ -1,0 +1,66 @@
+================================================================
+GUÍA DE INSTALACIÓN Y EJECUCIÓN - API ZIPI ALGARROBO (BACKEND)
+================================================================
+
+PREREQUISITOS:
+- Tener Python instalado (versión 3.9 o superior recomendada).
+  Puedes verificarlo escribiendo en la terminal: python --version
+
+PASO 1: CREAR EL ENTORNO VIRTUAL (VENV)
+El entorno virtual sirve para aislar las librerías de este proyecto
+y no mezclarla con otras de tu computador.
+
+1. Abre la terminal (PowerShell o CMD) en esta carpeta.
+2. Ejecuta el siguiente comando:
+   python -m venv venv
+
+   (Esto creará una carpeta llamada 'venv' en tu proyecto).
+
+----------------------------------------------------------------
+
+PASO 2: ACTIVAR EL ENTORNO VIRTUAL
+Debes activar el entorno cada vez que vayas a trabajar o ejecutar la API.
+
+> EN WINDOWS (PowerShell):
+  .\venv\Scripts\Activate
+
+  * Si te da error de permisos, ejecuta primero:
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+> EN WINDOWS (CMD / Símbolo del sistema):
+  venv\Scripts\activate.bat
+
+> EN MAC / LINUX:
+  source venv/bin/activate
+
+(Sabrás que está activo porque verás un (venv) verde al inicio de la línea de comandos).
+
+----------------------------------------------------------------
+
+PASO 3: INSTALAR LAS DEPENDENCIAS
+Una vez activado el entorno, instalamos todo lo necesario automáticamente.
+
+1. Ejecuta:
+   pip install -r requirements.txt
+
+----------------------------------------------------------------
+
+PASO 4: EJECUTAR EL SERVIDOR
+Para iniciar la API en modo desarrollo (se reinicia si guardas cambios).
+
+1. Asegúrate de estar en la carpeta raíz (donde ves la carpeta 'backend_zipi' o 'main.py').
+2. Ejecuta:
+
+   uvicorn backend_zipi.main:app --reload --host 0.0.0.0 --port 8000
+
+   * Nota: Si tu archivo principal está suelto y no en una carpeta, usa:
+     uvicorn main:app --reload
+
+3. Accede a la documentación automática en tu navegador:
+   http://127.0.0.1:8000/docs
+
+----------------------------------------------------------------
+
+PARA SALIR:
+Presiona CTRL + C para detener el servidor.
+Escribe 'deactivate' para salir del entorno virtual.
